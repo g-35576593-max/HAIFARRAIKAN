@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf5ea">
+<title>Haiqal &amp; Farhanah · Galeri Tetamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/>
+  <feGaussianBlur in="d" stdDeviation=".35"/>
+ </filter>
+</defs></svg>
+
+<div class="frame" aria-hidden="true"></div>
+<div class="decor" id="decor" aria-hidden="true"></div>
+
+<div class="wrap">
+ <header>
+  <svg class="spray" id="spray" viewBox="0 0 300 90" aria-hidden="true"></svg>
+  <div class="small">Majlis Perkahwinan</div>
+  <h1>Haiqal <i>&amp;</i> Farhanah</h1>
+  <div class="orn" aria-hidden="true"><span></span><em></em><span></span></div>
+  <p class="tag">Kongsikan detik indah anda bersama kami</p>
+ </header>
+
+ <main id="guest">
+  <section class="card" id="formCard">
+   <p class="small c">Untuk Tetamu</p>
+   <div class="actions">
+    <button class="btn main" id="camBtn">Ambil Gambar</button>
+    <button class="btn alt" id="galBtn">Pilih dari Galeri Telefon</button>
+   </div>
+   <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+   <input type="file" id="galIn" accept="image/*" hidden>
+   <div class="bar" id="bar"><i></i></div>
+   <p class="status" id="status"></p>
+  </section>
+  <section class="card thanks" id="thanks" hidden>
+   <h2>Terima kasih</h2>
+   <p>Gambar dan ucapan anda telah selamat dihantar kepada pengantin.</p>
+   <div class="actions"><button class="btn main" id="again">Hantar Lagi</button></div>
+  </section>
+ </main>
+
+ <main id="owner" hidden>
+  <section class="card">
+   <p class="small c">Panel Pemilik Majlis</p>
+   <p class="status big" id="ocount"></p>
+   <div class="actions">
+    <button class="btn main" id="dlAll">Muat Turun Semua (ZIP)</button>
+    <button class="btn alt" id="dlWish">Muat Turun Ucapan (.txt)</button>
+    <button class="btn alt" id="logout">Log Keluar</button>
+   </div>
+   <p class="status" id="ostatus"></p>
+  </section>
+  <h2 class="div">Kiriman Tetamu</h2>
+  <div class="ogrid" id="ogrid"></div>
+  <div class="empty" id="oempty">Belum ada kiriman daripada tetamu.</div>
+ </main>
+
+ <footer>Terima kasih kerana meraikan hari bahagia kami<br><a href="#pemilik" id="ownerLink">Pemilik Majlis</a></footer>
+</div>
+
+<div class="modal" id="prev"><div class="sheet">
+ <img id="prevImg" alt="Pratonton">
+ <input type="text" id="gname" maxlength="40" placeholder="Nama anda" autocomplete="name">
+ <textarea id="wish" maxlength="200" rows="3" placeholder="Ucapan ringkas untuk pengantin…"></textarea>
+ <div class="row"><button class="btn alt" id="prevNo">Batal</button><button class="btn main" id="prevOk">Hantar</button></div>
+</div></div>
+
+<div class="modal" id="login"><div class="sheet">
+ <h3 class="mh">Pemilik Majlis</h3>
+ <input type="password" id="pw" placeholder="Kata laluan" autocomplete="current-password">
+ <p class="status warn" id="lerr"></p>
+ <div class="row"><button class="btn alt" id="loginNo">Batal</button><button class="btn main" id="loginOk">Masuk</button></div>
+</div></div>
+
+<div class="modal" id="view"><div class="sheet">
+ <img id="viewImg" alt="Gambar tetamu">
+ <p class="vn"><b id="vName"></b> <small id="vTime"></small></p>
+ <p class="vc" id="vCap"></p>
+ <div class="row"><button class="btn alt" id="dl">Simpan</button><button class="btn alt" id="del">Padam</button><button class="btn main" id="viewNo">Tutup</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
